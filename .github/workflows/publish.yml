@@ -14,8 +14,7 @@ jobs:
       - name: Unpack source files
         run: |
           set -euo pipefail
-          cat source.part.* > /tmp/source.b64
-          base64 -d /tmp/source.b64 > /tmp/cephe-source.tgz
+          cat source.part.* > /tmp/cephe-source.tgz
           tar -xzf /tmp/cephe-source.tgz -C .
           rm -f source.part.*
       - name: Commit source files
