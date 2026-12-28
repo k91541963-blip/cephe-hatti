@@ -1,0 +1,22 @@
+name: Upload APK
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+        type: string
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -L -o cephe-hatti-1.2.0.apk "${{ github.event.inputs.url }}"
+      - name: Create release and upload asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.2.0 cephe-hatti-1.2.0.apk \
+            --repo ${{ github.repository }} \
+            --title "v1.2.0" \
+            --notes "Cephe Hatti v1.2.0: dusman birimleri kirmizi, kendi birimleri mavi/yesil, daha buyuk boyutlar, ikmal hatlari." \
+            --latest
