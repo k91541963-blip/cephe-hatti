@@ -10,7 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download APK
-        run: curl -L -o cephe-hatti-1.2.0.apk "${{ github.event.inputs.url }}"
+        run: |
+          set -e
+          curl -L --max-time 120 -o cephe-hatti-1.2.0.apk "${{ github.event.inputs.url }}"
+          ls -lh cephe-hatti-1.2.0.apk
       - name: Create release and upload asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -18,5 +21,5 @@ jobs:
           gh release create v1.2.0 cephe-hatti-1.2.0.apk \
             --repo ${{ github.repository }} \
             --title "v1.2.0" \
-            --notes "Cephe Hatti v1.2.0: dusman birimleri kirmizi, kendi birimleri mavi/yesil, daha buyuk boyutlar, ikmal hatlari." \
+            --notes "Cephe Hatti v1.2.0" \
             --latest
